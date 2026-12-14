@@ -7,7 +7,7 @@ As skills usadas junto com este processo, com o repositório de origem e as estr
 
 | Skill | Repositório | ⭐ | Para que serve aqui |
 |---|---|---:|---|
-| `design-system-html` | [edsuuu/front-end-design-system](https://github.com/edsuuu/front-end-design-system) | — | O processo inteiro: referências → `design-system.html` vivo → página. Fica em [`skill/`](skill/design-system-html). |
+| `front-end-design-system` | [edsuuu/front-end-design-system](https://github.com/edsuuu/front-end-design-system) | — | O processo inteiro: referências → `design-system.html` vivo → página. Fica em [`skills/`](skills/front-end-design-system). |
 | `awesome-design-md` | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 140.156 | Mais de 130 DESIGN.md de marcas reais (Apple, Linear, Stripe, Nike, PlayStation, Bugatti…). Fonte de tokens e tipografia para a etapa de referências. |
 | `design-motion-principles` | [kylezantos/design-motion-principles](https://github.com/kylezantos/design-motion-principles) | 1.738 | Movimento com propósito, nos princípios de Emil Kowalski, Jakub Krehel e Jhey Tompkins. Modo construir e modo auditar (pega animação "de IA"). |
 | `watch` | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) | 23.554 | Assistir a um vídeo de referência: baixa, tira quadros e transcreve o áudio (WhisperX local ou Gemini). |
@@ -29,7 +29,7 @@ git clone https://github.com/<dono>/<repo>.git
 ln -s "$PWD/<repo>/<pasta-da-skill>" ~/.claude/skills/<nome>   # ou copie a pasta
 ```
 
-Para a skill deste repositório: `ln -s "$PWD/front-end-design-system/skill/design-system-html" ~/.claude/skills/`.
+Para a skill deste repositório: `ln -s "$PWD/front-end-design-system/skills/front-end-design-system" ~/.claude/skills/`.
 
 ## Bloco de notas
 

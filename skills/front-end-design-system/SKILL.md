@@ -1,5 +1,5 @@
 ---
-name: design-system-html
+name: front-end-design-system
 description: Fazer sites, landings, portfolios, telas e redesigns com um design system em HTML vivo (tokens, componentes, fundos, efeitos e animações funcionando, inclusive GSAP, parallax e WebGL), extraído de boas referências, em vez de pedir o design direto ou guiá-lo por markdown. Use quando pedirem um site, uma landing, uma tela, um redesign, várias direções visuais, ou "um design impressionante / com animação".
 ---
 
@@ -12,8 +12,8 @@ reutilizar. A página nasce dele.
 ## 1. Referências (o passo que mais pesa)
 
 - Peça ou ache de **2 a 4 referências em HTML** de verdade: sites que a pessoa admira, o app dela, o site atual, um
-  vídeo que ela mandou (assista e tire quadros). Sem referência, procure antes de inventar: veja `REFERENCIAS.md`
-  no repositório `front-end-design-system` (https://github.com/edsuuu/front-end-design-system) (Codrops, exemplos do three.js, estúdios premiados) e a skill
+  vídeo que ela mandou (assista e tire quadros). Sem referência, procure antes de inventar: veja
+  [`REFERENCIAS.md`](REFERENCIAS.md) (Codrops, exemplos do three.js, estúdios premiados) e a skill
   `awesome-design-md`, se existir, para a linguagem de marcas conhecidas.
 - Para cada uma, anote em `referencias/README.md`: o link, **o que foi tirado** (valores exatos: cores, fontes,
   curvas, durações) e **o que foi inventado**. Nada de copiar código, imagens ou textos da referência.
@@ -72,5 +72,9 @@ A página usa **só** o design system, pelo mesmo CSS e JS. O que faltar entra p
 - Pouca animação quando pediram impacto: se a pessoa disse "impressionante", a primeira dobra precisa prender.
 - Dados pessoais que ela não pediu (e-mail, telefone, LinkedIn).
 
-Os prompts completos estão em `prompts/`, o modelo em `modelo/design-system.html` e o catálogo em `REFERENCIAS.md`,
-no repositório `front-end-design-system` (https://github.com/edsuuu/front-end-design-system).
+## Arquivos desta skill
+
+- [`modelo/design-system.html`](modelo/design-system.html): o ponto de partida do design system.
+- [`prompts/1-extrair.md`](prompts/1-extrair.md) e [`prompts/2-construir.md`](prompts/2-construir.md): os prompts
+  completos de cada etapa.
+- [`REFERENCIAS.md`](REFERENCIAS.md): onde procurar referências.

@@ -41,8 +41,8 @@ move.
 5. **Conferir.** Desktop e celular (375 px), tema claro e escuro, `prefers-reduced-motion`, sem WebGL, sem rolagem
    horizontal, sem erros no console. Com 3D, pixel ratio no máximo 1.25 e pausa fora da tela: o computador esquenta.
 
-Ainda sem direção definida? Faça várias, cada uma com o seu design system, e deixe a pessoa comentar cada página com
-as [notas de feedback](ferramentas/README.md) antes da próxima rodada.
+Ainda sem direção definida? Faça várias, cada uma com o seu design system, e anote o que a pessoa aprovou e
+reprovou antes da próxima rodada.
 
 ## Usar como skill do Claude Code
 

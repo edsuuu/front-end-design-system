@@ -41,9 +41,8 @@ rolagem), **Lenis** (rolagem suave), **Three.js** por importmap (WebGL e shaders
 Abra o design system para a pessoa antes da página. Corrigir aqui é barato; na página pronta, caro.
 
 Quando a pessoa ainda não sabe o que quer, faça **várias direções** (cada uma com design system e página), uma
-galeria `index.html` listando todas, e um jeito de ela comentar cada página: o widget de notas de
-`ferramentas/` (`serve.py` + `notas.js`, ver o README de lá). Antes de cada rodada nova, leia as notas e um
-`FEEDBACK.md` com o que ela aprovou e reprovou; mova as reprovadas para `_arquivo/` em vez de apagar.
+galeria `index.html` listando todas. Antes de cada rodada nova, leia um `FEEDBACK.md` com o que a pessoa aprovou e
+reprovou; mova as reprovadas para `_arquivo/` em vez de apagar.
 
 ## 4. Construir
 

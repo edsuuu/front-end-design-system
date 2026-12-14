@@ -13,7 +13,7 @@ reutilizar. A página nasce dele.
 
 - Peça ou ache de **2 a 4 referências em HTML** de verdade: sites que a pessoa admira, o app dela, o site atual, um
   vídeo que ela mandou (assista e tire quadros). Sem referência, procure antes de inventar: veja `REFERENCIAS.md`
-  no repositório `design-system-html` (Codrops, exemplos do three.js, estúdios premiados) e a skill
+  no repositório `front-end-design-system` (https://github.com/edsuuu/front-end-design-system) (Codrops, exemplos do three.js, estúdios premiados) e a skill
   `awesome-design-md`, se existir, para a linguagem de marcas conhecidas.
 - Para cada uma, anote em `referencias/README.md`: o link, **o que foi tirado** (valores exatos: cores, fontes,
   curvas, durações) e **o que foi inventado**. Nada de copiar código, imagens ou textos da referência.
@@ -74,4 +74,4 @@ A página usa **só** o design system, pelo mesmo CSS e JS. O que faltar entra p
 - Dados pessoais que ela não pediu (e-mail, telefone, LinkedIn).
 
 Os prompts completos estão em `prompts/`, o modelo em `modelo/design-system.html` e o catálogo em `REFERENCIAS.md`,
-no repositório `design-system-html`.
+no repositório `front-end-design-system` (https://github.com/edsuuu/front-end-design-system).

@@ -1,4 +1,4 @@
-# Design system em HTML
+# Front-end design system (em HTML)
 
 Um processo para fazer uma IA (Claude Code, Codex ou outra) criar design de alto nível de forma previsível, em vez de
 pedir "cria esse site" e torcer.
@@ -59,3 +59,8 @@ página pronta trazem também o `index.html`, feito só com esse CSS, e a refer�
   câmera que aproxima o par escolhido, a partir da LAST DEPT. da Ascenta Studio.
 Os arquivos usam caminhos relativos e fontes do Google Fonts. Abrir direto do disco funciona; um servidor local
 (`python -m http.server` dentro de `exemplos/`) evita bloqueios do navegador.
+
+## Skills
+
+As skills usadas junto com este processo (`awesome-design-md`, `design-motion-principles`, `watch`), outras
+referências de skills com as estrelas de cada uma e um bloco de notas do uso real estão em [`SKILLS.md`](SKILLS.md).

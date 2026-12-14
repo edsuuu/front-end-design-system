@@ -21,8 +21,9 @@ move.
 
 ## O processo
 
-1. **Referências.** Junte de 1 a 3 boas referências em HTML: páginas que você admira, o seu app, um protótipo. Salve o
-   HTML (ou a URL) em `referencias/`.
+1. **Referências.** Junte de 2 a 4 boas referências em HTML: páginas que você admira, o seu app, um protótipo, um
+   vídeo (tire quadros dele). Salve o HTML (ou a URL) em `referencias/`. Sem ideia por onde começar? Veja
+   [`REFERENCIAS.md`](REFERENCIAS.md): estúdios premiados, Codrops, exemplos do three.js, shaders.
 2. **Extrair.** Peça para a IA extrair delas o design system, em `design-system.html`, a partir do
    [`modelo/design-system.html`](modelo/design-system.html). Use o prompt
    [`prompts/1-extrair.md`](prompts/1-extrair.md). Saem:
@@ -30,19 +31,23 @@ move.
    - componentes: botões, chips, abas, cartões, campos, blocos de código;
    - fundos e efeitos: texturas, vidro, gradientes, parallax;
    - animações, como demos ao vivo: entradas, hovers, surgir com a rolagem, a mascote;
+   - se a direção pedir, GSAP + ScrollTrigger, Lenis e Three.js por CDN, com os shaders à mostra;
    - para cada item, o trecho a reutilizar.
 3. **Revisar.** Abra o `design-system.html` no navegador. Ajuste o que não ficou fiel antes de seguir: é muito mais
    barato corrigir aqui do que na página pronta.
 4. **Construir.** Peça a página nova usando **só** o design system, pelo prompt
    [`prompts/2-construir.md`](prompts/2-construir.md). Regra: nada de estilo solto fora dele; se faltar algo, ele entra
    primeiro no design system.
-5. **Conferir.** Desktop e celular (375 px), tema claro e escuro, `prefers-reduced-motion`, sem rolagem horizontal, sem
-   erros no console.
+5. **Conferir.** Desktop e celular (375 px), tema claro e escuro, `prefers-reduced-motion`, sem WebGL, sem rolagem
+   horizontal, sem erros no console. Com 3D, pixel ratio no máximo 1.25 e pausa fora da tela: o computador esquenta.
+
+Ainda sem direção definida? Faça várias, cada uma com o seu design system, e deixe a pessoa comentar cada página com
+as [notas de feedback](ferramentas/README.md) antes da próxima rodada.
 
 ## Usar como skill do Claude Code
 
-Copie [`skill/design-system-html`](skill/design-system-html) para `~/.claude/skills/` (ou para `.claude/skills/` do
-projeto). Depois é só pedir "faz o site usando o processo do design system em HTML".
+Copie (ou faça um link de) [`skill/design-system-html`](skill/design-system-html) para `~/.claude/skills/` (ou para
+`.claude/skills/` do projeto). Depois é só pedir "faz o site usando o processo do design system em HTML".
 
 ## Exemplos
 

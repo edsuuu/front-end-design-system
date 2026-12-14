@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas de feedback · redesign</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; --fundo: #f3f1ec; --texto: #16150f; --suave: #6b685e; --linha: #16150f22; --cartao: #16150f08; --acento: #c4361f; }
+  @media (prefers-color-scheme: dark) { :root { --fundo: #0f0f0d; --texto: #ecebe4; --suave: #98958a; --linha: #ecebe422; --cartao: #ecebe40a; --acento: #ffcf3f; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: clamp(1.5rem, 6vw, 4rem) 1.25rem; }
+  h1 { font-size: clamp(2rem, 7vw, 4rem); line-height: .95; letter-spacing: -.04em; margin: 0 0 .5rem; }
+  .sub { color: var(--suave); margin: 0 0 2rem; }
+  .barra { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-bottom: 2rem; }
+  input, textarea { font: inherit; color: inherit; background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; padding: .55rem .75rem; }
+  input { flex: 1 1 16rem; }
+  textarea { width: 100%; min-height: 5rem; }
+  button { font: inherit; cursor: pointer; color: inherit; background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; padding: .35rem .75rem; }
+  button.principal { background: var(--texto); color: var(--fundo); }
+  button:active { transform: scale(.97); }
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  h2 { font-size: 1.25rem; letter-spacing: -.02em; margin: 2.5rem 0 .75rem; display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
+  h2 a { color: inherit; } h2 small { color: var(--suave); font-weight: 400; font-size: .875rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  li { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: .75rem 1rem; display: grid; gap: .4rem; }
+  .meta { color: var(--suave); font-size: .8125rem; }
+  li p { margin: 0; white-space: pre-wrap; }
+  .acoes { display: flex; gap: .5rem; }
+  .vazio, .erro { color: var(--suave); } .erro { color: var(--acento); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Notas de feedback</h1>
+  <p class="sub">Tudo o que você anotou nos modelos, agrupado por página. Para anotar, abra um modelo e use o botão “Notas” no canto de baixo. <a href="./">← galeria</a></p>
+  <div class="barra">
+    <input type="search" placeholder="Filtrar notas ou páginas" aria-label="Filtrar notas">
+    <button type="button" class="copiar">Copiar tudo em texto</button>
+  </div>
+  <p class="erro" hidden></p>
+  <div class="grupos"><p class="vazio">Carregando…</p></div>
+</main>
+<script>
+  const api = '/api/notas';
+  const grupos = document.querySelector('.grupos'), filtro = document.querySelector('input'), erro = document.querySelector('.erro');
+  let notas = [];
+  const pedir = async (url, opcoes) => {
+    const r = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opcoes });
+    if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
+    return r.status === 204 ? null : r.json();
+  };
+  const falhou = (e) => { erro.hidden = false; erro.textContent = 'Falhou: rode o servidor com "python3 serve.py" (' + e.message + ').'; };
+  const el = (tag, props = {}, ...filhos) => { const n = Object.assign(document.createElement(tag), props); n.append(...filhos); return n; };
+
+  function desenhar() {
+    const q = filtro.value.trim().toLowerCase();
+    const visiveis = notas.filter((n) => !q || (n.texto + ' ' + n.pagina + ' ' + n.secao).toLowerCase().includes(q));
+    const porPagina = Map.groupBy ? Map.groupBy(visiveis, (n) => n.pagina) : visiveis.reduce((m, n) => m.set(n.pagina, [...(m.get(n.pagina) || []), n]), new Map());
+    if (!visiveis.length) return grupos.replaceChildren(el('p', { className: 'vazio', textContent: notas.length ? 'Nada bate com o filtro.' : 'Nenhuma nota ainda.' }));
+    grupos.replaceChildren(...[...porPagina].sort(([a], [b]) => a.localeCompare(b)).flatMap(([pagina, lista]) => [
+      el('h2', {}, el('a', { href: pagina, textContent: pagina, target: '_blank' }), el('small', { textContent: lista.length + (lista.length === 1 ? ' nota' : ' notas') })),
+      el('ul', {}, ...lista.map(item)),
+    ]));
+  }
+
+  function item(n) {
+    const p = el('p', { textContent: n.texto });
+    const acoes = el('div', { className: 'acoes' });
+    const li = el('li', {}, el('span', { className: 'meta', textContent: n.criado + (n.secao ? ' · ' + n.secao : '') + (n.editado ? ' · editada ' + n.editado : '') }), p, acoes);
+    const normal = () => acoes.replaceChildren(
+      el('button', { type: 'button', textContent: 'Editar', onclick: editar }),
+      el('button', { type: 'button', textContent: 'Apagar', onclick: apagar }));
+    function editar() {
+      const t = el('textarea', { value: n.texto, ariaLabel: 'Editar nota' });
+      p.replaceWith(t); t.focus();
+      acoes.replaceChildren(
+        el('button', { type: 'button', className: 'principal', textContent: 'Salvar', onclick: async () => {
+          if (!t.value.trim()) return;
+          try { Object.assign(n, await pedir(api + '/' + n.id, { method: 'PATCH', body: JSON.stringify({ texto: t.value }) })); desenhar(); } catch (e) { falhou(e); }
+        } }),
+        el('button', { type: 'button', textContent: 'Cancelar', onclick: desenhar }));
+    }
+    async function apagar() {
+      if (!confirm('Apagar esta nota?')) return;
+      try { await pedir(api + '/' + n.id, { method: 'DELETE' }); notas = notas.filter((x) => x !== n); desenhar(); } catch (e) { falhou(e); }
+    }
+    normal();
+    return li;
+  }
+
+  filtro.addEventListener('input', desenhar);
+  document.querySelector('.copiar').addEventListener('click', async (e) => {
+    const texto = notas.map((n) => `${n.pagina}${n.secao ? ' (' + n.secao + ')' : ''}: ${n.texto}`).join('\n');
+    try { await navigator.clipboard.writeText(texto); e.target.textContent = 'Copiado'; } catch { e.target.textContent = 'Não deu para copiar'; }
+    setTimeout(() => (e.target.textContent = 'Copiar tudo em texto'), 1500);
+  });
+  pedir(api).then((d) => { notas = d; desenhar(); }).catch(falhou);
+</script>
+</body>
+</html>
